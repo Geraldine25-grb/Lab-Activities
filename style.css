@@ -1,0 +1,251 @@
+/* =====================================
+   TASK 1: VISUAL FOUNDATION (GLOBAL STYLES)
+===================================== */
+
+/* CSS Variables (Color System) */
+:root {
+    --primary-color: #000000;       /* Main headings / text */
+    --accent-color: #680756;        /* Buttons, highlights */
+    --bg-light: #f4f4f4;            /* Page background */
+    --bg-white: #ffffff;            /* Sections, cards */
+    --text-main: #333333;           /* Body text */
+    --text-light: #666666;          /* Secondary text */
+    --border-color: #dddddd;        /* Borders */
+}
+
+/* Body */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Primary sans-serif */
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif; /* Distinct serif */
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+/* =====================================
+   TASK 2: INTERACTIVE STATES & TRANSITIONS
+===================================== */
+
+/* Navigation */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+nav a {
+    text-decoration: none;          /* Remove underline */
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: all 0.3s ease;      /* Smooth transitions */
+    padding: 0.5rem;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+nav a:active {
+    opacity: 0.7;
+}
+
+/* Buttons */
+button,
+a[role="button"] {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+button:hover,
+a[role="button"]:hover {
+    background-color: var(--primary-color);
+}
+
+button:active,
+a[role="button"]:active {
+    transform: scale(0.97); /* Pressed effect */
+}
+
+button:focus,
+input:focus {
+    outline: 3px solid var(--accent-color); /* Focus indicator */
+}
+
+/* =====================================
+   TASK 3: PRODUCT LIST STYLING (products.html)
+===================================== */
+main section article {
+    display: inline-block;
+    width: 250px;               /* Card width */
+    vertical-align: top;
+    margin: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-white);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+main section article:nth-child(odd) {
+    background-color: var(--bg-white);
+}
+
+main section article:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+main section article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* =====================================
+   IMAGES
+===================================== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =====================================
+   TASK 4: ADVANCED SELECTORS & PSEUDO-ELEMENTS
+===================================== */
+
+/* Cart Empty State (cart.html) */
+.cart-items:empty {
+    background-color: #fff3f3;
+    border: 2px dashed var(--accent-color);
+    padding: 2rem;
+    text-align: center;
+}
+
+.cart-items:empty::before {
+    content: "Your cart is currently empty.";
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Price Symbol */
+.price::before {
+    content: "₱ ";
+}
+
+/* Form Validation (signup.html) */
+input:required {
+    border: 2px solid #e74c3c;
+}
+
+input:valid {
+    border: 2px solid #2ecc71;
+}
+
+/* =====================================
+   TASK 5: DETAILED DATA STYLING
+===================================== */
+
+/* Tables (detail.html) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* First column bold / color */
+td:first-child,
+th:first-child {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* User Reviews ::before & ::after (detail.html) */
+.review blockquote::before {
+    content: "“";
+    font-size: 2rem;
+    color: var(--accent-color);
+    vertical-align: top;
+}
+
+.review blockquote::after {
+    content: "”";
+    font-size: 2rem;
+    color: var(--accent-color);
+}
+
+/* Order History List ::marker (account.html) */
+.order-history li::marker {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+form {
+    margin-top: 1rem;
+}
+
+input,
+select {
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+/* Fieldsets */
+fieldset {
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+legend {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* =====================================
+   ASIDE
+===================================== */
+aside {
+    background-color: var(--bg-white);
+    padding: 1rem;
+    margin: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
